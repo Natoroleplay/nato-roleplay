@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NATO ROLEPLAY | Forum</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0e16;color:#e8edf5;font-family:Tahoma,Arial,sans-serif}
+header{background:#101827;border-bottom:1px solid #29364b;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:#d7b45a}
+.logo span{display:block;font-size:10px;color:#aab5c5;letter-spacing:3px;margin-top:5px}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#cbd5e1;text-decoration:none;font-size:13px}
+nav a:hover{color:#e4bd5d}
+button{background:#c39b43;color:#111827;border:0;border-radius:7px;padding:11px 17px;font-weight:bold;cursor:pointer}
+button:hover{background:#e2bd65}
+main{max-width:1100px;margin:auto;padding:25px 16px}
+.hero{background:linear-gradient(120deg,#17263b,#101827 65%,#302817);border:1px solid #35445a;border-radius:14px;padding:35px 25px;margin-bottom:25px}
+.hero h1{font-size:28px;margin:0 0 12px;color:#e5c16c}
+.hero p{color:#bac5d5;line-height:2;font-size:14px}
+.tag{display:inline-block;background:#29364b;color:#e6c46e;padding:7px 12px;border-radius:20px;font-size:11px;margin:5px 0}
+.section-title{font-size:18px;color:#e4bd5d;margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.card{background:#111a29;border:1px solid #29364b;border-radius:11px;padding:18px;transition:.2s}
+.card:hover{border-color:#b99443;transform:translateY(-2px)}
+.card h3{margin:0 0 9px;font-size:16px;color:#f0d48b}
+.card p{margin:0;color:#9eacbf;font-size:12px;line-height:1.9}
+.card .small{margin-top:13px;color:#718198;font-size:11px}
+.auth{background:#111a29;border:1px solid #35445a;border-radius:12px;padding:20px;margin-top:25px}
+.auth h2{color:#e4bd5d;margin-top:0}
+input{width:100%;padding:13px;margin:7px 0;background:#0a111d;border:1px solid #344258;border-radius:7px;color:white;font-size:14px}
+.auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+#status{color:#a9bad0;font-size:13px;margin-top:12px;line-height:1.8}
+#userbox{display:none;background:#17263b;padding:12px;border-radius:8px;margin-top:12px;font-size:13px}
+footer{text-align:center;padding:25px;color:#78869b;border-top:1px solid #263449;margin-top:40px;font-size:12px}
+@media(max-width:600px){.hero h1{font-size:22px}header{padding:15px}nav{gap:10px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NATO ROLEPLAY <span>OFFICIAL FORUM</span></div>
+  <nav>
+    <a href="#home">خانه</a>
+    <a href="#government">دولتی</a>
+    <a href="#gangs">گنگ</a>
+    <a href="#mafia">مافیا</a>
+    <a href="#support">پشتیبانی</a>
+    <a href="#account">حساب کاربری</a>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <span class="tag">NATO ROLEPLAY COMMUNITY</span>
+    <h1>به انجمن رسمی ناتو رول پلی خوش آمدید</h1>
+    <p>مرجع اخبار، گفتگوها، فکشن‌ها، درخواست‌ها و رسیدگی به مشکلات بازیکنان.</p>
+    <a href="#account"><button>ورود به حساب کاربری</button></a>
+  </section>
+
+  <h2 class="section-title" id="government">اقلیت‌های دولتی</h2>
+  <div class="grid">
+    <div class="card"><h3>Army</h3><p>ارتش و نیروهای نظامی</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
+    <div class="card"><h3>Police Department</h3><p>پلیس و برقراری نظم شهری</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
+    <div class="card"><h3>FBI</h3><p>اداره تحقیقات فدرال</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
+    <div class="card"><h3>Government</h3><p>مدیریت و امور دولتی</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
+    <div class="card"><h3>Medic</h3><p>خدمات درمانی و امداد</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
+    <div class="card"><h3>Radio</h3><p>رسانه و اخبار شهر</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
+    <div class="card"><h3>Driving School</h3><p>آموزش رانندگی و صدور گواهینامه</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
+    <div class="card"><h3>Prison</h3><p>زندانبانی و امور زندان</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
+  </div>
+
+  <h2 class="section-title" id="gangs">اقلیت گنگ</h2>
+  <div class="grid">
+    <div class="card"><h3>Gangs Forum</h3><p>انجمن اختصاصی گنگ‌ها، معرفی گروه‌ها، قوانین و درخواست عضویت.</p></div>
+  </div>
+
+  <h2 class="section-title" id="mafia">اقلیت مافیا</h2>
+  <div class="grid">
+    <div class="card"><h3>Mafia Forum</h3><p>انجمن خانواده‌های مافیایی، معرفی، قوانین و درخواست عضویت.</p></div>
+  </div>
+
+  <h2 class="section-title" id="support">پشتیبانی و رسیدگی</h2>
+  <div class="grid">
+    <div class="card"><h3>ثبت شکایت</h3><p>ثبت شکایت از بازیکنان، اعضای فکشن و لیدرها.</p></div>
+    <div class="card"><h3>درخواست هلپر</h3><p>ارسال درخواست برای پیوستن به تیم پشتیبانی.</p></div>
+    <div class="card"><h3>مشکلات حساب کاربری</h3><p>پیگیری مشکلات ورود و حساب بازیکنان.</p></div>
+    <div class="card"><h3>اعتراض به محرومیت</h3><p>درخواست بررسی بن و سایر محرومیت‌ها.</p></div>
+  </div>
+
+  <h2 class="section-title">بخش عمومی</h2>
+  <div class="grid">
+    <div class="card"><h3>اخبار و اطلاعیه‌ها</h3><p>آخرین اخبار و اطلاعیه‌های سرور.</p></div>
+    <div class="card"><h3>پیشنهادات و انتقادات</h3><p>نظرات و پیشنهادهای بازیکنان.</p></div>
+    <div class="card"><h3>گفتگوی آزاد</h3><p>گفتگو و تعامل میان اعضای انجمن.</p></div>
+    <div class="card"><h3>راهنما و آموزش</h3><p>آموزش‌ها و راهنمای استفاده از سرور.</p></div>
+  </div>
+
+  <section class="auth" id="account">
+    <h2>حساب کاربری NATO</h2>
+    <input id="username" placeholder="نام کاربری (برای ثبت‌نام)">
+    <input id="email" type="email" placeholder="ایمیل">
+    <input id="password" type="password" placeholder="رمز عبور">
+    <div class="auth-actions">
+      <button onclick="signUp()">ثبت‌نام</button>
+      <button onclick="signIn()">ورود</button>
+      <button onclick="signOut()">خروج</button>
+    </div>
+    <div id="status">برای ورود یا ساخت حساب، اطلاعات خود را وارد کنید.</div>
+    <div id="userbox"></div>
+  </section>
+</main>
+
+<footer>
+  NATO ROLEPLAY FORUM © 2026 — All Rights Reserved
+</footer>
+
+<script>
+const SUPABASE_URL = "https://fvqnzmzbhstoxzylhxag.supabase.co";
+const SUPABASE_KEY = "sb_publishable_RalQZzbboNqB1-5ergEWSQ_-NbmLEbt";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const statusBox = document.getElementById("status");
+const userBox = document.getElementById("userbox");
+
+async function signUp(){
+  const username = document.getElementById("username").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if(!username || !email || !password){
+    statusBox.textContent = "لطفاً نام کاربری، ایمیل و رمز عبور را وارد کنید.";
+    return;
+  }
+  if(password.length < 6){
+    statusBox.textContent = "رمز عبور باید حداقل ۶ کاراکتر باشد.";
+    return;
+  }
+
+  statusBox.textContent = "در حال ساخت حساب...";
+  const {data,error} = await db.auth.signUp({
+    email,
+    password,
+    options:{data:{username}}
+  });
+
+  if(error){
+    statusBox.textContent = "خطا: " + error.message;
+    return;
+  }
+
+  statusBox.textContent = data.session
+    ? "ثبت‌نام موفق بود!"
+    : "ثبت‌نام انجام شد. اگر تأیید ایمیل فعال است، ایمیلت را بررسی کن.";
+  await refreshUser();
+}
+
+async function signIn(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if(!email || !password){
+    statusBox.textContent = "ایمیل و رمز عبور را وارد کن.";
+    return;
+  }
+
+  statusBox.textContent = "در حال ورود...";
+  const {error} = await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    statusBox.textContent = "خطا: " + error.message;
+    return;
+  }
+
+  statusBox.textContent = "با موفقیت وارد شدی!";
+  await refreshUser();
+}
+
+async function signOut(){
+  const {error} = await db.auth.signOut();
+  if(error){
+    statusBox.textContent = "خطا: " + error.message;
+    return;
+  }
+  userBox.style.display = "none";
+  statusBox.textContent = "از حساب خارج شدی.";
+}
+
+async function refreshUser(){
+  const {data:{user}} = await db.auth.getUser();
+
+  if(!user){
+    userBox.style.display = "none";
+    return;
+  }
+
+  let role = "member";
+  const {data:profile} = await db
+    .from("profiles")
+    .select("username, role")
+    .eq("id",user.id)
+    .maybeSingle();
+
+  if(profile && profile.role) role = profile.role;
+
+  const username = profile?.username || user.user_metadata?.username || user.email;
+  userBox.style.display = "block";
+  userBox.textContent = "خوش آمدی " + username + " | سطح دسترسی: " + role;
+}
+
+db.auth.onAuthStateChange(() => {
+  refreshUser();
+});
+
+refreshUser();
+</script>
+</body>
+</html>
