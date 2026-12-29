@@ -2,219 +2,204 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NATO ROLEPLAY | Forum</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NATO ROLEPLAY | Official Forum</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0a0e16;color:#e8edf5;font-family:Tahoma,Arial,sans-serif}
-header{background:#101827;border-bottom:1px solid #29364b;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:bold;color:#d7b45a}
-.logo span{display:block;font-size:10px;color:#aab5c5;letter-spacing:3px;margin-top:5px}
-nav{display:flex;gap:16px;flex-wrap:wrap}
-nav a{color:#cbd5e1;text-decoration:none;font-size:13px}
-nav a:hover{color:#e4bd5d}
-button{background:#c39b43;color:#111827;border:0;border-radius:7px;padding:11px 17px;font-weight:bold;cursor:pointer}
-button:hover{background:#e2bd65}
-main{max-width:1100px;margin:auto;padding:25px 16px}
-.hero{background:linear-gradient(120deg,#17263b,#101827 65%,#302817);border:1px solid #35445a;border-radius:14px;padding:35px 25px;margin-bottom:25px}
-.hero h1{font-size:28px;margin:0 0 12px;color:#e5c16c}
-.hero p{color:#bac5d5;line-height:2;font-size:14px}
-.tag{display:inline-block;background:#29364b;color:#e6c46e;padding:7px 12px;border-radius:20px;font-size:11px;margin:5px 0}
-.section-title{font-size:18px;color:#e4bd5d;margin:30px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
-.card{background:#111a29;border:1px solid #29364b;border-radius:11px;padding:18px;transition:.2s}
-.card:hover{border-color:#b99443;transform:translateY(-2px)}
-.card h3{margin:0 0 9px;font-size:16px;color:#f0d48b}
-.card p{margin:0;color:#9eacbf;font-size:12px;line-height:1.9}
-.card .small{margin-top:13px;color:#718198;font-size:11px}
-.auth{background:#111a29;border:1px solid #35445a;border-radius:12px;padding:20px;margin-top:25px}
-.auth h2{color:#e4bd5d;margin-top:0}
-input{width:100%;padding:13px;margin:7px 0;background:#0a111d;border:1px solid #344258;border-radius:7px;color:white;font-size:14px}
-.auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-#status{color:#a9bad0;font-size:13px;margin-top:12px;line-height:1.8}
-#userbox{display:none;background:#17263b;padding:12px;border-radius:8px;margin-top:12px;font-size:13px}
-footer{text-align:center;padding:25px;color:#78869b;border-top:1px solid #263449;margin-top:40px;font-size:12px}
-@media(max-width:600px){.hero h1{font-size:22px}header{padding:15px}nav{gap:10px}}
+:root{--bg:#090e18;--panel:#111b2b;--panel2:#17243a;--line:#2b3b54;--gold:#d8b45d;--muted:#a8b5c8;--text:#edf2f8;--red:#d96b6b;--green:#73c99a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{background:#101a2a;border-bottom:1px solid var(--line);padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:bold;color:var(--gold)}.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:5px}
+nav{display:flex;gap:14px;flex-wrap:wrap}a{color:var(--gold);text-decoration:none}nav a{color:#d1d9e5;font-size:13px}
+main{max-width:1120px;margin:auto;padding:22px 15px}.hero,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.hero{padding:27px;background:linear-gradient(120deg,#1b2b43,#111b2b 70%,#302817);margin-bottom:20px}.hero h1{color:var(--gold);margin:8px 0}.muted{color:var(--muted);font-size:13px;line-height:1.9}
+h2{font-size:18px;color:var(--gold);margin:25px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{padding:16px}.card h3{margin:0 0 8px;color:#f0d48b;font-size:16px}.card p{font-size:12px;color:var(--muted);line-height:1.8}
+button{border:0;border-radius:7px;padding:10px 15px;background:var(--gold);color:#111827;font-weight:bold;cursor:pointer;margin:4px 2px}button.secondary{background:#2b3b54;color:#fff}button.danger{background:#8c343c;color:white}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;background:#09111e;border:1px solid var(--line);border-radius:7px;color:white;font:inherit}textarea{min-height:90px;resize:vertical}
+.panel{padding:17px;margin:14px 0}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
+.hidden{display:none!important}.status{font-size:13px;line-height:1.8;color:var(--muted);margin-top:8px}.item{padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0;background:#0d1625}.item strong{color:#f0d48b}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#29364b;color:var(--gold);font-size:11px}
+footer{text-align:center;color:#718198;padding:25px;border-top:1px solid var(--line);margin-top:30px;font-size:12px}
+@media(max-width:600px){header{padding:13px}nav{gap:9px}.hero{padding:20px}.hero h1{font-size:21px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">NATO ROLEPLAY <span>OFFICIAL FORUM</span></div>
-  <nav>
-    <a href="#home">خانه</a>
-    <a href="#government">دولتی</a>
-    <a href="#gangs">گنگ</a>
-    <a href="#mafia">مافیا</a>
-    <a href="#support">پشتیبانی</a>
-    <a href="#account">حساب کاربری</a>
-  </nav>
+  <div class="logo">NATO ROLEPLAY <small>OFFICIAL COMMUNITY FORUM</small></div>
+  <nav><a href="#home">خانه</a><a href="#factions">فکشن‌ها</a><a href="#apply">درخواست عضویت</a><a href="#rules">قوانین</a><a href="#topics">تاپیک‌ها</a><a href="#account">حساب کاربری</a></nav>
 </header>
-
 <main id="home">
-  <section class="hero">
-    <span class="tag">NATO ROLEPLAY COMMUNITY</span>
-    <h1>به انجمن رسمی ناتو رول پلی خوش آمدید</h1>
-    <p>مرجع اخبار، گفتگوها، فکشن‌ها، درخواست‌ها و رسیدگی به مشکلات بازیکنان.</p>
-    <a href="#account"><button>ورود به حساب کاربری</button></a>
-  </section>
+<section class="hero">
+ <span class="pill">NATO ROLEPLAY COMMUNITY</span>
+ <h1>به انجمن رسمی ناتو رول‌پلی خوش آمدید</h1>
+ <p class="muted">مرجع فکشن‌ها، درخواست عضویت، قوانین، اطلاعیه‌ها و گفتگوهای بازیکنان.</p>
+ <a href="#account"><button>ورود / ثبت‌نام</button></a>
+</section>
 
-  <h2 class="section-title" id="government">اقلیت‌های دولتی</h2>
-  <div class="grid">
-    <div class="card"><h3>Army</h3><p>ارتش و نیروهای نظامی</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
-    <div class="card"><h3>Police Department</h3><p>پلیس و برقراری نظم شهری</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
-    <div class="card"><h3>FBI</h3><p>اداره تحقیقات فدرال</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
-    <div class="card"><h3>Government</h3><p>مدیریت و امور دولتی</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
-    <div class="card"><h3>Medic</h3><p>خدمات درمانی و امداد</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
-    <div class="card"><h3>Radio</h3><p>رسانه و اخبار شهر</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
-    <div class="card"><h3>Driving School</h3><p>آموزش رانندگی و صدور گواهینامه</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
-    <div class="card"><h3>Prison</h3><p>زندانبانی و امور زندان</p><div class="small">قوانین | اطلاعیه‌ها | درخواست عضویت</div></div>
-  </div>
+<section id="account" class="panel">
+<h2>حساب کاربری</h2>
+<div class="row"><input id="username" placeholder="نام کاربری (برای ثبت‌نام)"><input id="email" type="email" placeholder="ایمیل"></div>
+<input id="password" type="password" placeholder="رمز عبور (حداقل ۶ کاراکتر)">
+<button onclick="signUp()">ثبت‌نام</button><button onclick="signIn()">ورود</button><button class="secondary" onclick="signOut()">خروج</button>
+<div id="status" class="status">برای استفاده از امکانات، وارد حساب خود شوید.</div>
+<div id="userbox" class="item hidden"></div>
+</section>
 
-  <h2 class="section-title" id="gangs">اقلیت گنگ</h2>
-  <div class="grid">
-    <div class="card"><h3>Gangs Forum</h3><p>انجمن اختصاصی گنگ‌ها، معرفی گروه‌ها، قوانین و درخواست عضویت.</p></div>
-  </div>
+<h2 id="factions">فکشن‌ها</h2><div id="factionGrid" class="grid"></div>
 
-  <h2 class="section-title" id="mafia">اقلیت مافیا</h2>
-  <div class="grid">
-    <div class="card"><h3>Mafia Forum</h3><p>انجمن خانواده‌های مافیایی، معرفی، قوانین و درخواست عضویت.</p></div>
-  </div>
+<section id="apply" class="panel">
+<h2>فرم درخواست عضویت در فکشن</h2>
+<p class="muted">درخواست پس از ارسال برای لیدر همان فکشن قابل مشاهده است.</p>
+<select id="applyFaction"><option value="">انتخاب فکشن</option></select>
+<input id="applyName" placeholder="نام کاربری داخل بازی">
+<textarea id="applyReason" placeholder="چرا می‌خواهی عضو این فکشن شوی؟"></textarea>
+<button onclick="submitApplication()">ارسال درخواست</button>
+<div id="applyStatus" class="status"></div>
+</section>
 
-  <h2 class="section-title" id="support">پشتیبانی و رسیدگی</h2>
-  <div class="grid">
-    <div class="card"><h3>ثبت شکایت</h3><p>ثبت شکایت از بازیکنان، اعضای فکشن و لیدرها.</p></div>
-    <div class="card"><h3>درخواست هلپر</h3><p>ارسال درخواست برای پیوستن به تیم پشتیبانی.</p></div>
-    <div class="card"><h3>مشکلات حساب کاربری</h3><p>پیگیری مشکلات ورود و حساب بازیکنان.</p></div>
-    <div class="card"><h3>اعتراض به محرومیت</h3><p>درخواست بررسی بن و سایر محرومیت‌ها.</p></div>
-  </div>
+<section id="rules" class="panel">
+<h2>قوانین انجمن</h2><div id="rulesList" class="muted">در حال دریافت قوانین...</div>
+</section>
 
-  <h2 class="section-title">بخش عمومی</h2>
-  <div class="grid">
-    <div class="card"><h3>اخبار و اطلاعیه‌ها</h3><p>آخرین اخبار و اطلاعیه‌های سرور.</p></div>
-    <div class="card"><h3>پیشنهادات و انتقادات</h3><p>نظرات و پیشنهادهای بازیکنان.</p></div>
-    <div class="card"><h3>گفتگوی آزاد</h3><p>گفتگو و تعامل میان اعضای انجمن.</p></div>
-    <div class="card"><h3>راهنما و آموزش</h3><p>آموزش‌ها و راهنمای استفاده از سرور.</p></div>
-  </div>
+<section id="topics" class="panel">
+<h2>تاپیک‌ها و گفتگوها</h2>
+<div id="topicCreate" class="hidden">
+<input id="topicTitle" placeholder="عنوان تاپیک">
+<textarea id="topicBody" placeholder="متن تاپیک"></textarea>
+<button onclick="createTopic()">ساخت تاپیک</button>
+</div>
+<div id="topicList" class="muted">در حال دریافت تاپیک‌ها...</div>
+</section>
 
-  <section class="auth" id="account">
-    <h2>حساب کاربری NATO</h2>
-    <input id="username" placeholder="نام کاربری (برای ثبت‌نام)">
-    <input id="email" type="email" placeholder="ایمیل">
-    <input id="password" type="password" placeholder="رمز عبور">
-    <div class="auth-actions">
-      <button onclick="signUp()">ثبت‌نام</button>
-      <button onclick="signIn()">ورود</button>
-      <button onclick="signOut()">خروج</button>
-    </div>
-    <div id="status">برای ورود یا ساخت حساب، اطلاعات خود را وارد کنید.</div>
-    <div id="userbox"></div>
-  </section>
+<section id="dashboard" class="panel hidden">
+<h2>پنل مدیریت</h2><div id="dashIntro" class="muted"></div>
+<div id="leaderArea" class="hidden"><h3>درخواست‌های عضویت فکشن من</h3><div id="leaderApps"></div></div>
+<div id="adminArea" class="hidden">
+<h3>مدیریت قوانین</h3><input id="ruleTitle" placeholder="عنوان قانون"><textarea id="ruleBody" placeholder="متن قانون"></textarea><button onclick="addRule()">افزودن قانون</button>
+<h3>افزودن فکشن</h3><div class="row"><input id="newFactionName" placeholder="نام فکشن"><input id="newFactionDesc" placeholder="توضیحات"></div><button onclick="addFaction()">افزودن فکشن</button>
+<h3>تعیین نقش کاربر (فقط Owner)</h3><div id="roleArea" class="hidden"><input id="roleUserId" placeholder="UID کاربر از Authentication → Users"><select id="roleValue"><option value="admin">Admin</option><option value="moderator">Moderator</option><option value="leader">Leader</option><option value="subleader">Sub-Leader</option><option value="member">Member</option></select><button onclick="setRole()">ثبت نقش</button>
+<h3>تعیین لیدر و ساب‌لیدر فکشن</h3><select id="assignFaction"></select><input id="leaderUid" placeholder="UID لیدر"><input id="subleaderUid" placeholder="UID ساب‌لیدر (اختیاری)"><button onclick="assignFactionLeaders()">ذخیره مسئولان فکشن</button></div>
+<h3>درخواست‌های عضویت</h3><div id="adminApps"></div>
+</div>
+</section>
 </main>
-
-<footer>
-  NATO ROLEPLAY FORUM © 2026 — All Rights Reserved
-</footer>
+<footer>NATO ROLEPLAY FORUM © 2026 — All Rights Reserved</footer>
 
 <script>
 const SUPABASE_URL = "https://fvqnzmzbhstoxzylhxag.supabase.co";
 const SUPABASE_KEY = "sb_publishable_RalQZzbboNqB1-5ergEWSQ_-NbmLEbt";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,currentProfile=null,factions=[];
 
-const statusBox = document.getElementById("status");
-const userBox = document.getElementById("userbox");
+const $=id=>document.getElementById(id);
+function msg(id,text){$(id).textContent=text}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function isStaff(){return ["owner","admin","moderator"].includes(currentProfile?.role)}
+function canManageFaction(f){return currentProfile?.role==="owner"||currentProfile?.role==="admin"||(currentProfile?.role==="leader"&&f.leader_id===currentUser?.id)||(currentProfile?.role==="subleader"&&f.subleader_id===currentUser?.id)}
 
 async function signUp(){
-  const username = document.getElementById("username").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if(!username || !email || !password){
-    statusBox.textContent = "لطفاً نام کاربری، ایمیل و رمز عبور را وارد کنید.";
-    return;
-  }
-  if(password.length < 6){
-    statusBox.textContent = "رمز عبور باید حداقل ۶ کاراکتر باشد.";
-    return;
-  }
-
-  statusBox.textContent = "در حال ساخت حساب...";
-  const {data,error} = await db.auth.signUp({
-    email,
-    password,
-    options:{data:{username}}
-  });
-
-  if(error){
-    statusBox.textContent = "خطا: " + error.message;
-    return;
-  }
-
-  statusBox.textContent = data.session
-    ? "ثبت‌نام موفق بود!"
-    : "ثبت‌نام انجام شد. اگر تأیید ایمیل فعال است، ایمیلت را بررسی کن.";
-  await refreshUser();
+ const username=$("username").value.trim(),email=$("email").value.trim(),password=$("password").value;
+ if(!username||!email||password.length<6)return msg("status","نام کاربری، ایمیل و رمز حداقل ۶ کاراکتری را وارد کن.");
+ msg("status","در حال ثبت‌نام...");
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{username}}});
+ if(error)return msg("status","خطا: "+error.message);
+ msg("status",data.session?"ثبت‌نام موفق بود.":"ثبت‌نام انجام شد؛ برای ورود باید ایمیل را تأیید کنی.");
+ await refreshUser();
 }
-
 async function signIn(){
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if(!email || !password){
-    statusBox.textContent = "ایمیل و رمز عبور را وارد کن.";
-    return;
-  }
-
-  statusBox.textContent = "در حال ورود...";
-  const {error} = await db.auth.signInWithPassword({email,password});
-
-  if(error){
-    statusBox.textContent = "خطا: " + error.message;
-    return;
-  }
-
-  statusBox.textContent = "با موفقیت وارد شدی!";
-  await refreshUser();
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password)return msg("status","ایمیل و رمز را وارد کن.");
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error)return msg("status","خطای ورود: "+error.message);
+ msg("status","ورود موفق بود.");await refreshUser();
 }
-
-async function signOut(){
-  const {error} = await db.auth.signOut();
-  if(error){
-    statusBox.textContent = "خطا: " + error.message;
-    return;
-  }
-  userBox.style.display = "none";
-  statusBox.textContent = "از حساب خارج شدی.";
-}
-
+async function signOut(){await db.auth.signOut();currentUser=null;currentProfile=null;await refreshUser();msg("status","از حساب خارج شدی.")}
 async function refreshUser(){
-  const {data:{user}} = await db.auth.getUser();
-
-  if(!user){
-    userBox.style.display = "none";
-    return;
-  }
-
-  let role = "member";
-  const {data:profile} = await db
-    .from("profiles")
-    .select("username, role")
-    .eq("id",user.id)
-    .maybeSingle();
-
-  if(profile && profile.role) role = profile.role;
-
-  const username = profile?.username || user.user_metadata?.username || user.email;
-  userBox.style.display = "block";
-  userBox.textContent = "خوش آمدی " + username + " | سطح دسترسی: " + role;
+ const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;currentProfile=null;
+ if(!currentUser){$("userbox").classList.add("hidden");$("dashboard").classList.add("hidden");$("topicCreate").classList.add("hidden");return}
+ const {data,error}=await db.from("profiles").select("id,username,role").eq("id",currentUser.id).maybeSingle();
+ if(error){$("userbox").classList.remove("hidden");$("userbox").textContent="خطای دریافت نقش: "+error.message;return}
+ if(!data){$("userbox").classList.remove("hidden");$("userbox").textContent="پروفایل ساخته نشده؛ لطفاً با مدیر سایت تماس بگیر.";return}
+ currentProfile=data;$("userbox").classList.remove("hidden");
+ $("userbox").innerHTML="خوش آمدی <strong>"+esc(data.username||currentUser.email)+"</strong> | نقش: <span class='pill'>"+esc(data.role)+"</span>";
+ $("topicCreate").classList.remove("hidden");
+ if(["owner","admin","moderator","leader","subleader"].includes(data.role)){$("dashboard").classList.remove("hidden");$("dashIntro").textContent="وارد پنل نقش خودت شدی: "+data.role}else $("dashboard").classList.add("hidden");
+ $("adminArea").classList.toggle("hidden",!["owner","admin"].includes(data.role));
+ $("roleArea").classList.toggle("hidden",data.role!=="owner");
+ $("leaderArea").classList.toggle("hidden",!["owner","admin","leader","subleader"].includes(data.role));
+ await loadLeaderApplications();
 }
-
-db.auth.onAuthStateChange(() => {
-  refreshUser();
-});
-
-refreshUser();
+async function loadFactions(){
+ const {data,error}=await db.from("factions").select("*").order("name");
+ if(error){$("factionGrid").textContent="خطای دریافت فکشن‌ها: "+error.message;return}
+ factions=data||[];$("factionGrid").innerHTML="";$("applyFaction").innerHTML='<option value="">انتخاب فکشن</option>';$("assignFaction").innerHTML='';
+ factions.forEach(f=>{
+  const c=document.createElement("div");c.className="card";
+  c.innerHTML="<h3>"+esc(f.name)+"</h3><p>"+esc(f.description||"بخش اختصاصی فکشن")+"</p><span class='pill'>NATO FACTION</span>";
+  $("factionGrid").appendChild(c);
+  const o=document.createElement("option");o.value=f.id;o.textContent=f.name;$("applyFaction").appendChild(o);
+  const ao=document.createElement("option");ao.value=f.id;ao.textContent=f.name;$("assignFaction").appendChild(ao);
+ });
+}
+async function loadRules(){
+ const {data,error}=await db.from("forum_rules").select("*").order("created_at");
+ if(error){$("rulesList").textContent="قوانین هنوز راه‌اندازی نشده‌اند یا خطای دسترسی وجود دارد.";return}
+ $("rulesList").innerHTML=(data||[]).map(r=>"<div class='item'><strong>"+esc(r.title)+"</strong><p>"+esc(r.body)+"</p></div>").join("")||"هنوز قانونی ثبت نشده است.";
+}
+async function loadTopics(){
+ const {data,error}=await db.from("forum_topics").select("id,title,body,created_at,profiles(username)").order("created_at",{ascending:false});
+ if(error){$("topicList").textContent="تاپیکی ثبت نشده یا خطای دریافت اطلاعات وجود دارد.";return}
+ $("topicList").innerHTML=(data||[]).map(t=>"<div class='item'><strong>"+esc(t.title)+"</strong><p>"+esc(t.body)+"</p><small class='muted'>نویسنده: "+esc(t.profiles?.username||"کاربر")+" | "+new Date(t.created_at).toLocaleString("fa-IR")+"</small></div>").join("")||"هنوز تاپیکی وجود ندارد.";
+}
+async function submitApplication(){
+ if(!currentUser)return msg("applyStatus","اول وارد حساب کاربری شو.");
+ const faction_id=$("applyFaction").value,player_name=$("applyName").value.trim(),reason=$("applyReason").value.trim();
+ if(!faction_id||!player_name||!reason)return msg("applyStatus","تمام بخش‌های فرم را پر کن.");
+ const {error}=await db.from("faction_applications").insert({faction_id,user_id:currentUser.id,player_name,reason});
+ msg("applyStatus",error?"خطا: "+error.message:"درخواستت با موفقیت ارسال شد.");
+}
+async function createTopic(){
+ if(!currentUser)return;
+ const title=$("topicTitle").value.trim(),body=$("topicBody").value.trim();
+ if(!title||!body)return msg("status","عنوان و متن تاپیک را وارد کن.");
+ const {error}=await db.from("forum_topics").insert({user_id:currentUser.id,title,body});
+ if(error)return msg("status","خطای ساخت تاپیک: "+error.message);
+ $("topicTitle").value="";$("topicBody").value="";msg("status","تاپیک ساخته شد.");loadTopics();
+}
+async function addRule(){
+ const title=$("ruleTitle").value.trim(),body=$("ruleBody").value.trim();if(!title||!body)return alert("عنوان و متن قانون را وارد کن.");
+ const {error}=await db.from("forum_rules").insert({title,body,created_by:currentUser.id});
+ alert(error?"خطا: "+error.message:"قانون اضافه شد.");if(!error){$("ruleTitle").value="";$("ruleBody").value="";loadRules()}
+}
+async function addFaction(){
+ const name=$("newFactionName").value.trim(),description=$("newFactionDesc").value.trim();if(!name)return alert("نام فکشن را وارد کن.");
+ const {error}=await db.from("factions").insert({name,description});
+ alert(error?"خطا: "+error.message:"فکشن اضافه شد.");if(!error){$("newFactionName").value="";$("newFactionDesc").value="";loadFactions()}
+}
+async function setRole(){
+ const uid=$("roleUserId").value.trim(),role=$("roleValue").value;if(!uid)return alert("UID را وارد کن.");
+ const {error}=await db.rpc("owner_set_user_role",{target_user_id:uid,new_role:role});
+ alert(error?"خطا: "+error.message:"نقش کاربر تغییر کرد.");if(!error)refreshUser();
+}
+async function assignFactionLeaders(){
+ const factionId=$("assignFaction").value,leader=$("leaderUid").value.trim(),sub=$("subleaderUid").value.trim();
+ if(!factionId||!leader)return alert("فکشن و UID لیدر را وارد کن.");
+ const {error}=await db.from("factions").update({leader_id:leader,subleader_id:sub||null}).eq("id",factionId);
+ alert(error?"خطا: "+error.message:"لیدرهای فکشن ذخیره شدند.");
+}
+async function loadLeaderApplications(){
+ if(!currentUser||!currentProfile)return;
+ const {data,error}=await db.from("faction_applications").select("id,faction_id,player_name,reason,status,factions(name)").order("created_at",{ascending:false});
+ const host=$("leaderApps");if(error){host.textContent="خطا در دریافت درخواست‌ها: "+error.message;return}
+ const visible=(data||[]).filter(a=>currentProfile.role==="owner"||currentProfile.role==="admin"||factions.some(f=>f.id===a.faction_id&&canManageFaction(f)));
+ host.innerHTML=visible.map(a=>"<div class='item'><strong>"+esc(a.player_name)+" — "+esc(a.factions?.name||"فکشن")+"</strong><p>"+esc(a.reason)+"</p><span class='pill'>"+esc(a.status)+"</span><br><button onclick=\"reviewApp('"+a.id+"','accepted')\">تأیید</button><button class='danger' onclick=\"reviewApp('"+a.id+"','rejected')\">رد</button></div>").join("")||"درخواستی برای نمایش وجود ندارد.";
+ if(["owner","admin"].includes(currentProfile.role))$("adminApps").innerHTML=host.innerHTML;
+}
+async function reviewApp(id,status){
+ const {error}=await db.from("faction_applications").update({status,reviewed_by:currentUser.id}).eq("id",id);
+ alert(error?"خطا: "+error.message:"وضعیت درخواست تغییر کرد.");loadLeaderApplications();
+}
+db.auth.onAuthStateChange(()=>setTimeout(refreshUser,0));
+(async()=>{await refreshUser();await loadFactions();await loadRules();await loadTopics()})();
 </script>
-</body>
-</html>
+</body></html>
